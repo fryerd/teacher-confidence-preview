@@ -230,9 +230,11 @@ kbd{font-family:inherit;background:#fff;border:1px solid var(--line);border-bott
 .sum-foot .count{color:var(--muted);font-size:15px}
 .sum-foot .btn-primary{padding:16px 30px;font-size:17px}
 
-.tagbtn{display:inline-flex;align-items:center;gap:5px;border:0;cursor:pointer;transition:transform .35s var(--spring),background .2s}
-.tagbtn:hover{transform:translateY(-1px);background:#e6dcfb}
-.tagbtn:active{transform:scale(.94)}
+.tagbtn{display:inline-flex;align-items:center;gap:5px;transition:transform .35s var(--spring),background .2s}
+.row.has-preview{cursor:pointer}
+.row.has-preview:hover .tagbtn{transform:translateY(-1px);background:#e6dcfb}
+.row.has-preview:active{transform:scale(.99)}
+.row.has-preview:focus-visible{outline-offset:-3px}
 .pd-icon{width:52px;height:52px;border-radius:16px;background:var(--tint);color:var(--purple);display:grid;place-items:center;margin-bottom:14px}
 .btn[disabled]{opacity:.4;cursor:not-allowed}
 /* dialog (edit from summary) */
@@ -311,7 +313,7 @@ kbd{font-family:inherit;background:#fff;border:1px solid var(--line);border-bott
 <div class="scrim" id="scrim"></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="fan"><div class="mini m1"></div><div class="mini m2"></div><div class="mini m3"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/></svg></div></div>
-  <h3 id="mTitle">Preview the topics you're covering this term</h3>
+  <h3 id="mTitle">Preview what you're covering this term</h3>
   <p>Five topics are coming up in Term 4. Tell us how you feel about each one, and if there's any you're uncomfortable with.</p>
   <button class="btn btn-primary" id="goBtn">Get started</button>
   <button class="btn btn-text" id="laterBtn">Maybe later</button>
@@ -329,7 +331,7 @@ kbd{font-family:inherit;background:#fff;border:1px solid var(--line);border-bott
     <div class="stage-inner">
       <div class="deck" id="deck"></div>
       <div class="ask" id="ask">
-        <h3>How confident are you in covering this topic?</h3>
+        <h3>How confident do you feel covering this topic?</h3>
         <div class="thumbs">
           <button class="thumb no" id="btnNo" aria-label="Not confident"><span class="orb"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3zm7-13h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17"/></svg></span>Not confident</button>
           <button class="thumb yes" id="btnYes" aria-label="Confident"><span class="orb"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/></svg></span>Confident</button>
@@ -392,11 +394,11 @@ var ICON={
   home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5.500 9.500V20h13V9.500M10 20v-6h4v6"/></svg>'
 };
 var topics=[
-  {id:'body',title:'Male Body Image',desc:'Exploring pressures, media messages and healthy ways to talk about how we feel about our bodies.',year:'Year 8 to 10',week:'Week 1',dates:'5–11 Oct',a:'#845eee',a2:'#4139c3',b:'#4139c3',ink:false,icon:ICON.body},
-  {id:'ai',title:'AI and Chatbots',desc:'How AI tools work, using them responsibly, and keeping safe and critical online.',year:'Year 9 to 11',week:'Week 3',dates:'19–25 Oct',a:'#6715de',a2:'#3b1ba8',b:'#845eee',ink:false,icon:ICON.ai},
-  {id:'job',title:'Getting Your First Job',desc:'Preparing for work: applications, interviews, and knowing your rights and strengths.',year:'Year 10 to 12',week:'Week 5',dates:'2–8 Nov',a:'#ef8566',a2:'#d9573a',b:'#c94a2e',ink:false,icon:ICON.job},
-  {id:'flow',title:'Flow in Sports',desc:'Finding focus and enjoyment in sport and how to bring that feeling to everyday challenges.',year:'Year 7 to 9',week:'Week 9',dates:'30 Nov–6 Dec',a:'#a9d6ee',a2:'#7dbbe0',b:'#99cbe7',ink:true,icon:ICON.flow},
-  {id:'home',title:'Solutions for Homelessness',desc:'Understanding the causes of homelessness and the ways communities and young people can help.',year:'Year 10 to 12',week:'Week 11',dates:'14–20 Dec',a:'#606ab3',a2:'#3a4390',b:'#4139c3',ink:false,icon:ICON.home}
+  {id:'body',title:'Male Body Image',desc:'Exploring pressures, media messages and healthy ways to talk about how we feel about our bodies.',year:'Year 9',week:'Week 1',dates:'5–11 Oct',a:'#845eee',a2:'#4139c3',b:'#4139c3',ink:false,icon:ICON.body},
+  {id:'ai',title:'AI and Chatbots',desc:'How AI tools work, using them responsibly, and keeping safe and critical online.',year:'Year 9',week:'Week 3',dates:'19–25 Oct',a:'#6715de',a2:'#3b1ba8',b:'#845eee',ink:false,icon:ICON.ai},
+  {id:'job',title:'Getting Your First Job',desc:'Preparing for work: applications, interviews, and knowing your rights and strengths.',year:'Year 9',week:'Week 5',dates:'2–8 Nov',a:'#ef8566',a2:'#d9573a',b:'#c94a2e',ink:false,icon:ICON.job},
+  {id:'flow',title:'Flow in Sports',desc:'Finding focus and enjoyment in sport and how to bring that feeling to everyday challenges.',year:'Year 9',week:'Week 9',dates:'30 Nov–6 Dec',a:'#a9d6ee',a2:'#7dbbe0',b:'#99cbe7',ink:true,icon:ICON.flow},
+  {id:'home',title:'Solutions for Homelessness',desc:'Understanding the causes of homelessness and the ways communities and young people can help.',year:'Year 9',week:'Week 11',dates:'14–20 Dec',a:'#606ab3',a2:'#3a4390',b:'#4139c3',ink:false,icon:ICON.home}
 ];
 var OPTS=[
   {k:'flag',t:'Flag this to my Head of Wellbeing',s:"They'll be told you flagged this topic, so you can talk it through before it's taught.",
@@ -458,7 +460,7 @@ function render(){
     var a=answers[topics[i].id];
     s.className='seg'+(a?(a.confident?' yes':' no'):(i===cur?' current':''));
   });
-  plabel.textContent=cur<topics.length?('Topic '+(cur+1)+' of '+topics.length+'  ·  '+topics[cur].week+', '+topics[cur].dates):'All done';
+  plabel.textContent=cur<topics.length?('Topic '+(cur+1)+' of '+topics.length+' · '+topics[cur].week):'All done';
 }
 
 /* ---------- decide ---------- */
@@ -579,7 +581,7 @@ function tagsFor(a){
   if(a.confident)return '';
   var h='';
   if(a.opts.indexOf('flag')>-1)h+='<span class="tag">Flagged to Head of Wellbeing</span>';
-  if(a.opts.indexOf('preview')>-1)h+='<button class="tag p tagbtn" data-preview="1" aria-label="Preview the lesson content"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Wants a preview</button>';
+  if(a.opts.indexOf('preview')>-1)h+='<span class="tag p tagbtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>Preview lesson</span>';
   if(a.opts.indexOf('other')>-1)h+='<span class="tag p">Other'+(a.other?': “'+esc(a.other.length>40?a.other.slice(0,40)+'…':a.other)+'”':'')+'</span>';
   return h;
 }
@@ -587,6 +589,10 @@ function fillRow(r,t){
   var a=answers[t.id]||{confident:true,opts:[],other:''};
   r.querySelector('.wk').textContent=t.week+' · '+t.dates;
   r.querySelector('.tags').innerHTML=tagsFor(a);
+  var hp=!a.confident&&a.opts.indexOf('preview')>-1;
+  r.classList.toggle('has-preview',hp);
+  if(hp){r.setAttribute('tabindex','0');r.setAttribute('role','button');r.setAttribute('aria-label','Preview lesson: '+t.title)}
+  else{r.removeAttribute('tabindex');r.removeAttribute('role');r.removeAttribute('aria-label')}
   var bd=r.querySelector('.badge');
   bd.className='badge '+(a.confident?'yes':'no')+(bd.classList.contains('bump')?' bump':'');
   bd.innerHTML=a.confident?UP:DOWN;
@@ -604,9 +610,17 @@ function buildSummary(){
     fillRow(r,t);
   });
 }
+function rowPreview(row){openPreview(topics.filter(function(t){return t.id===row.dataset.id})[0])}
 $('#sumList').addEventListener('click',function(e){
-  var b=e.target.closest('.tagbtn');if(!b)return;
-  var row=b.closest('.row');openPreview(topics.filter(function(t){return t.id===row.dataset.id})[0]);
+  if(e.target.closest('.badge'))return;
+  var row=e.target.closest('.row');if(!row||!row.classList.contains('has-preview'))return;
+  rowPreview(row);
+});
+$('#sumList').addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  var row=e.target.closest&&e.target.closest('.row');
+  if(!row||e.target!==row||!row.classList.contains('has-preview'))return;
+  e.preventDefault();rowPreview(row);
 });
 function showSummary(){
   buildSummary();
@@ -624,7 +638,7 @@ var dState=null,dTopic=null;
 function openDialog(t){
   dTopic=t;var a=answers[t.id]||{confident:true,opts:[],other:''};
   dState={conf:a.confident,sel:{},other:a.other||''};a.opts.forEach(function(k){dState.sel[k]=true});
-  $('#dTitle').textContent=t.title;$('#dSub').textContent=t.week+' · '+t.dates+'. How confident are you in covering this topic?';
+  $('#dTitle').textContent=t.title;$('#dSub').textContent=t.week+' · '+t.dates+'. How confident do you feel covering this topic?';
   setSeg(dState.conf?'yes':'no',true);
   buildOpts($('#dOpts'),dState,dValidate);dValidate();
   $('#dscrim').classList.add('show');$('#dlg').classList.add('show');
